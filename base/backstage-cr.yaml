@@ -3,6 +3,9 @@ kind: Backstage
 metadata:
   name: developer-hub
   namespace: rhdh
+  annotations:
+    # Run lock cleanup before the operator's built-in init containers.
+    rhdh.redhat.com/deployment-patch-list-merge-mode: prepend
   labels:
     app.kubernetes.io/name: backstage
 spec:
@@ -24,8 +27,8 @@ spec:
     # installed Backstage plugins to speed up subsequent deployments
     # The dynamic-plugins-root PVC uses ReadWriteOnce. The main container
     # reads plugin bundles from this volume at runtime, so it stays mounted
-    # for the pod's lifetime. Recreate avoids multi-attach errors during
-    # rollouts since RWO only allows one pod to mount the PVC at a time.
+    # for the pod's lifetime. During a Recreate rollout the old pod exits
+    # before its replacement starts. RWO allows multiple pods on one node.
     patch:
       spec:
         strategy:
@@ -33,6 +36,21 @@ spec:
           type: Recreate
         template:
           spec:
+            initContainers:
+              # A config change can interrupt plugin installation and leave its lock on the PVC (RHDHBUGS-4156).
+              # The replacement pod clears the lock during initialization, before its plugin installer starts.
+              - name: clear-dynamic-plugins-lock
+                image: registry.access.redhat.com/ubi9/ubi-minimal:9.6
+                command: ["/usr/bin/rm", "-f", "/dynamic-plugins-root/install-dynamic-plugins.lock"]
+                volumeMounts:
+                  - name: dynamic-plugins-root
+                    mountPath: /dynamic-plugins-root
+                securityContext:
+                  allowPrivilegeEscalation: false
+                  readOnlyRootFilesystem: true
+                  runAsNonRoot: true
+                  capabilities:
+                    drop: ["ALL"]
             containers:
               - name: backstage-backend
                 resources:
