@@ -12,6 +12,8 @@ data:
     includes:
       - dynamic-plugins.default.yaml
     plugins:
+      - package: ref://backstage-plugin-auth-backend-module-guest-provider
+        enabled: true
       - package: ref://red-hat-developer-hub-backstage-plugin-quickstart
         enabled: false
       - package: ref://backstage-plugin-catalog-backend-module-gitlab
