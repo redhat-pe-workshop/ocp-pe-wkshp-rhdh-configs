@@ -23,6 +23,7 @@ data:
 
     # This is a development and testing authentication configuration. You'll
     # replace this with a production-ready SSO provider in subsequent modules
+    signInPage: guest
     auth:
       environment: development
       providers:
