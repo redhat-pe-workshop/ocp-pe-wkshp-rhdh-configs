@@ -10,7 +10,7 @@ Attendees advance through stages by updating their Argo CD Application's `spec.s
 |------|-------|
 | `base/` | Minimal RHDH with guest auth |
 | `overlays/02-sso-plugins/` | SSO, integrations, and dynamic plugins |
-| `overlays/03-catalog-lightspeed-templates/` | Software catalog, AI assistant (Lightspeed + MCP), golden-path templates, and RBAC |
+| `overlays/03-catalog-lightspeed-templates/` | Software catalog, AI assistant (Intelligent Assistant + MCP), golden-path templates, and RBAC |
 
 ## Cluster values
 

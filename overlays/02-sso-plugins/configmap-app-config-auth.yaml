@@ -23,7 +23,7 @@ data:
             clientSecret: ${OAUTH_CLIENT_SECRET}
             signIn:
               resolvers:
-                - resolver: preferredUsernameMatchingUserEntityName
+                - resolver: emailMatchingUserEntityProfileEmail
 
     backend:
       auth:
@@ -122,3 +122,21 @@ data:
         - group: route.openshift.io
           apiVersion: v1
           plural: routes
+
+    globalHeader:
+      menuItems:
+        - target: app-launcher
+          title: DevSpaces
+          link: https://devspaces.{{ cluster_subdomain }}
+          sectionLabel: Developer Tools
+          priority: 90
+        - target: app-launcher
+          title: GitLab
+          link: https://gitlab-gitlab.{{ cluster_subdomain }}
+          sectionLabel: Developer Tools
+          priority: 80
+        - target: app-launcher
+          title: Quay
+          link: https://quay.{{ cluster_subdomain }}
+          sectionLabel: Developer Tools
+          priority: 70

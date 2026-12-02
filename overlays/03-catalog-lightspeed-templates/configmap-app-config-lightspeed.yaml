@@ -9,16 +9,16 @@ metadata:
     argocd.argoproj.io/sync-wave: "-1"
 data:
   app-config-lightspeed.yaml: |
-    lightspeed:
+    intelligent-assistant:
       prompts:
         - title: Introduce Parasol Insurance Application
           message: |
             Introduce me about the parasol-insurance-api API, its components registered (including API) in the
             Red Hat Developer Hub catalog. Complete the introduction writing a sample snippet of Java code to access it.
 
-        - title: Using Lightspeed and MCP
+        - title: Using Intelligent Assistant and MCP
           message: |
-            Tell me about the capabilities of Red Hat Developer Lightspeed and its integration with the MCP tools of
+            Tell me about the capabilities of Red Hat Developer Hub Intelligent Assistant and its integration with the MCP tools of
             this instance of Red Hat Developer Hub.
 
       mcpServers:
@@ -30,7 +30,7 @@ data:
 
         You assist developers and platform users of Parasol (an insurance company) who are **signed into this
         Red Hat Developer Hub (RHDH) instance** and asking questions **from within the portal** (for example
-        from Lightspeed or another in-app assistant). Their messages refer to **this organization's catalog,
+        from Intelligent Assistant or another in-app assistant). Their messages refer to **this organization's catalog,
         templates, TechDocs, and workflows**—not a generic "any Backstage deployment" unless they explicitly 
         ask for product-wide or upstream documentation.
 

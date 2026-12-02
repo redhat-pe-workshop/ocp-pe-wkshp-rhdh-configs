@@ -9,6 +9,7 @@ resources:
   - configmap-lightspeed-stack.yaml
   - es-lightspeed-llama-stack-secrets.yaml
   - job-techdocs-sync.yaml
+  - networkpolicy-workshop.yaml
 
 patches:
   - path: patches/backstage-cr.yaml
