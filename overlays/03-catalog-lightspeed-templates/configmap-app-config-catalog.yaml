@@ -12,6 +12,10 @@ data:
     permission:
       enabled: true
       rbac:
+        admin:
+          users:
+            - name: user:default/pe1
+            - name: user:default/pe2
         policies-csv-file: /opt/app-root/src/rbac/rbac-policy.csv
         conditionalPoliciesFile: /opt/app-root/src/rbac/rbac-conditional-policies.yaml
         policyFileReload: true
