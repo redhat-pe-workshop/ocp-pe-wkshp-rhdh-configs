@@ -153,15 +153,6 @@ data:
       # Adoption Insights
       # - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-adoption-insights
       #   disabled: false
-      #   pluginConfig:
-      #     dynamicPlugins:
-      #       frontend:
-      #         default.main-menu-items:
-      #           menuItems:
-      #             default.admin:
-      #               title: Administration
-      #               icon: admin
-      #               priority: 10
       # - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-adoption-insights-backend-dynamic
       #   disabled: false
       # - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-analytics-module-adoption-insights-dynamic
@@ -212,6 +203,10 @@ data:
                 menuItems:
                   default.create:
                     title: ''
+                  default.admin:
+                    title: Administration
+                    icon: admin
+                    priority: 10
               red-hat-developer-hub.backstage-plugin-global-header:
                 mountPoints:
                   - mountPoint: application/header
