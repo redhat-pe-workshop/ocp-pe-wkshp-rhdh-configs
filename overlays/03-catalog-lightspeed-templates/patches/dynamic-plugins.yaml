@@ -150,14 +150,6 @@ data:
       # - package: oci://ghcr.io/redhat-developer/rhdh-plugin-export-overlays/red-hat-developer-hub-backstage-plugin-scorecard-backend-module-sonarqube:bs_1.49.4__0.1.7
       #   disabled: false
 
-      # Adoption Insights
-      # - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-adoption-insights
-      #   disabled: false
-      # - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-adoption-insights-backend-dynamic
-      #   disabled: false
-      # - package: ./dynamic-plugins/dist/red-hat-developer-hub-backstage-plugin-analytics-module-adoption-insights-dynamic
-      #   disabled: false
-
       # Lightspeed plugins
       - package: 'oci://registry.access.redhat.com/rhdh/red-hat-developer-hub-backstage-plugin-lightspeed:{{inherit}}'
         disabled: false
@@ -203,10 +195,10 @@ data:
                 menuItems:
                   default.create:
                     title: ''
-                  default.admin:
-                    title: Administration
-                    icon: admin
-                    priority: 10
+                  # default.admin:
+                  #   title: Administration
+                  #   icon: admin
+                  #   priority: 10
               red-hat-developer-hub.backstage-plugin-global-header:
                 mountPoints:
                   - mountPoint: application/header
